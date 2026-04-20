@@ -1,0 +1,15 @@
+ultralytics>=8.3.0
+lap>=0.5.12
+opencv-python>=4.9.0
+numpy>=1.26.0
+torch>=2.2.0
+torchvision>=0.17.0
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+websockets>=12.0
+sqlmodel>=0.0.16
+pydantic>=2.6.0
+PyYAML>=6.0.1
+python-multipart>=0.0.9
+sounddevice>=0.4.6
+pytest>=8.0.0

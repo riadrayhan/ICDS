@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CyberEye AI — Control Room</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">◉</span>
+      <span class="title">CyberEye AI</span>
+      <span class="tag">Intelligent Crime Detection</span>
+    </div>
+    <div class="status">
+      <span id="ws-video-status" class="dot">video</span>
+      <span id="ws-alerts-status" class="dot">alerts</span>
+      <button id="enable-sound" class="enable-sound" type="button">🔊 Enable sound</button>
+      <button id="test-siren" class="enable-sound" type="button">Test siren</button>
+      <label class="mute"><input type="checkbox" id="mute" /> Mute siren</label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="video-panel" id="video-panel">
+      <div class="cam-header">
+        <select id="cam-select"></select>
+        <span id="fps">-- fps</span>
+      </div>
+      <div class="video-wrap">
+        <canvas id="view" width="960" height="540"></canvas>
+        <div id="placeholder" class="placeholder">
+          <div class="spinner"></div>
+          <div class="ph-text">Waiting for video stream...</div>
+          <div class="ph-sub">Loading AI models &amp; opening camera. This can take a few seconds on first start.</div>
+        </div>
+        <div id="flash" class="flash"></div>
+      </div>
+      <div class="legend">
+        <span class="sev info">info</span>
+        <span class="sev low">low</span>
+        <span class="sev medium">medium</span>
+        <span class="sev high">high</span>
+        <span class="sev critical">critical</span>
+      </div>
+    </section>
+
+    <aside class="alerts-panel">
+      <h2>Live Alerts</h2>
+      <ul id="alerts"></ul>
+    </aside>
+
+    <section class="history-panel">
+      <h2>Incident History</h2>
+      <table id="history">
+        <thead>
+          <tr><th>#</th><th>Time</th><th>Camera</th><th>Label</th><th>Severity</th><th>Message</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <audio id="siren-low" src="/static/sounds/beep.wav" preload="auto"></audio>
+  <audio id="siren-med" src="/static/sounds/siren.wav" preload="auto"></audio>
+  <audio id="siren-high" src="/static/sounds/klaxon.wav" preload="auto"></audio>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

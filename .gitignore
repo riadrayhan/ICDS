@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+
+# Data & models
+data/incidents.db
+data/snapshots/
+models/*.pt
+datasets/
+
+# IDE
+.vscode/
+.idea/
